@@ -1,0 +1,29 @@
+# Key file with Claude's classifications - DO NOT COMMIT
+key_wealth_effect.csv
+validation_samples/production/key_wealth_effect.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Pickle files (large data)
+*.pkl
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
