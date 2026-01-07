@@ -1,3 +1,6 @@
+# Sampler (local only - contains large data files)
+sampler/
+
 # Key file with Claude's classifications - DO NOT COMMIT
 key_wealth_effect.csv
 validation_samples/production/key_wealth_effect.csv

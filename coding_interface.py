@@ -1,5 +1,3 @@
-# save as: wealtheffects/coding_interface.py
-
 """
 Stock Market Wealth Effect Classification Human Coding Interface
 =================================================================
@@ -12,10 +10,11 @@ Usage:
     streamlit run coding_interface.py
 
 Changelog:
-    v1.0 - Initial wealth effect version (based on Phillips curve v1.1)
-         - Widget version pattern for session resume
-         - Resume CSV validation
-         - Locked coder name after first save
+    v2.0 - Rebuilt for new data structure
+         - Output includes original_index and Claude's classifications
+         - Single coding file (Claude values hidden during coding)
+    v1.1 - Widget version pattern for session resume
+    v1.0 - Initial release
 """
 import streamlit as st
 import pandas as pd
@@ -30,6 +29,17 @@ def get_script_directory():
 
 
 SCRIPT_DIR = get_script_directory()
+
+# Columns that are hidden from coders during classification
+HIDDEN_COLUMNS = ['claude_wealth_effect', 'claude_wealth_category']
+
+# Columns included in output (alongside human coding)
+OUTPUT_COLUMNS = [
+    'coding_id', 'original_index', 'coder_name', 'classification',
+    'claude_wealth_effect', 'claude_wealth_category',
+    'quotation', 'description', 'variable', 'stablespeaker', 'ymd',
+    'notes', 'coded_at'
+]
 
 # Page configuration
 st.set_page_config(
@@ -54,10 +64,29 @@ def load_default_coding_data():
     return None
 
 
-def get_results_csv(results):
-    """Convert results to CSV for download."""
-    df = pd.DataFrame(results)
-    return df.to_csv(index=False).encode('utf-8')
+def get_results_csv(results, coding_df):
+    """
+    Convert results to CSV for download.
+    Includes Claude's classifications and key columns from the source data.
+    """
+    results_df = pd.DataFrame(results)
+
+    # Merge with coding_df to get all the extra columns
+    # coding_df has: coding_id, original_index, quotation, description, explanation,
+    #                variable, stablespeaker, ymd, claude_wealth_effect, claude_wealth_category
+    merged = results_df.merge(
+        coding_df[['coding_id', 'original_index', 'quotation', 'description',
+                   'variable', 'stablespeaker', 'ymd',
+                   'claude_wealth_effect', 'claude_wealth_category']],
+        on='coding_id',
+        how='left'
+    )
+
+    # Reorder columns for clarity
+    output_cols = [c for c in OUTPUT_COLUMNS if c in merged.columns]
+    merged = merged[output_cols]
+
+    return merged.to_csv(index=False).encode('utf-8')
 
 
 def get_previous_coding(coding_id, results):
@@ -71,7 +100,7 @@ def get_previous_coding(coding_id, results):
 def validate_resume_csv(resume_df, coding_df):
     """
     Validate that a resume CSV is compatible with the current coding data.
-    
+
     Returns:
         tuple: (is_valid, message, matching_ids)
     """
@@ -79,19 +108,19 @@ def validate_resume_csv(resume_df, coding_df):
     if not required_cols.issubset(resume_df.columns):
         missing = required_cols - set(resume_df.columns)
         return False, f"Missing required columns: {missing}", set()
-    
+
     resume_ids = set(resume_df['coding_id'].tolist())
     coding_ids = set(coding_df['coding_id'].tolist())
-    
+
     matching_ids = resume_ids.intersection(coding_ids)
     unmatched_ids = resume_ids - coding_ids
-    
+
     if len(matching_ids) == 0:
         return False, "No coding_ids in resume file match current data source", set()
-    
+
     if len(unmatched_ids) > 0:
         return True, f"Warning: {len(unmatched_ids)} coding_ids in resume file not found in current data (will be ignored)", matching_ids
-    
+
     return True, f"Successfully validated {len(matching_ids)} coded arguments", matching_ids
 
 
@@ -122,7 +151,6 @@ def main():
         st.header("Setup")
 
         # Coder identification
-        # If name is locked (user has saved at least once), show it as locked
         if st.session_state.locked_coder_name is not None:
             st.text_input(
                 "Your Name (locked)",
@@ -176,7 +204,7 @@ def main():
 
     total_arguments = len(coding_df)
     current_index = st.session_state.current_index
-    
+
     # Get current widget version for keying
     v = st.session_state.widget_version
 
@@ -201,11 +229,11 @@ def main():
             filename = f"coded_{safe_name}_wealth_effect_{timestamp}.csv"
 
             st.download_button(
-                label="📥 Download Results CSV",
-                data=get_results_csv(st.session_state.results),
+                label="Download Results CSV",
+                data=get_results_csv(st.session_state.results, coding_df),
                 file_name=filename,
                 mime="text/csv",
-                help="Download your coding results"
+                help="Download your coding results (includes Claude's classifications)"
             )
             st.caption(f"{len(st.session_state.results)} arguments coded")
         else:
@@ -226,29 +254,36 @@ def main():
             if st.button("Load Session"):
                 try:
                     resume_df = pd.read_csv(resume_file)
-                    
+
                     # Validate the resume CSV
                     is_valid, message, matching_ids = validate_resume_csv(resume_df, coding_df)
-                    
+
                     if not is_valid:
                         st.error(f"Cannot load session: {message}")
                     else:
                         if "Warning" in message:
                             st.warning(message)
-                        
-                        # Filter to only matching IDs
-                        valid_results = resume_df[resume_df['coding_id'].isin(matching_ids)].to_dict('records')
-                        
+
+                        # Filter to only matching IDs and extract just the coding results
+                        valid_resume = resume_df[resume_df['coding_id'].isin(matching_ids)]
+                        valid_results = []
+                        for _, row in valid_resume.iterrows():
+                            valid_results.append({
+                                'coding_id': row['coding_id'],
+                                'coder_name': row['coder_name'],
+                                'classification': row['classification'],
+                                'notes': row.get('notes', ''),
+                                'coded_at': row.get('coded_at', datetime.now().isoformat())
+                            })
+
                         st.session_state.results = valid_results
                         st.session_state.coded_ids = set(r['coding_id'] for r in valid_results)
-                        
+
                         # Lock the coder name from the resume file
                         if len(valid_results) > 0:
                             st.session_state.locked_coder_name = valid_results[0].get('coder_name', coder_name)
-                        
+
                         # INCREMENT WIDGET VERSION to force fresh widget state
-                        # This is critical - without this, widgets show cached values
-                        # instead of values from the loaded CSV
                         st.session_state.widget_version += 1
 
                         # Jump to first uncoded argument
@@ -258,14 +293,13 @@ def main():
                                 st.session_state.current_index = idx
                                 found_uncoded = True
                                 break
-                        
+
                         if not found_uncoded:
-                            # All are coded, go to last one
                             st.session_state.current_index = len(coding_df) - 1
 
                         st.success(f"Loaded {len(valid_results)} coded arguments")
                         st.rerun()
-                        
+
                 except Exception as e:
                     st.error(f"Error loading session: {e}")
 
@@ -291,7 +325,7 @@ def main():
                 st.caption(f"Economic Variable: **{variable}**")
 
             if is_coded:
-                st.success("✓ Already coded - you can update or skip")
+                st.success("Already coded - you can update or skip")
 
             # Quotation
             st.markdown("**Quotation:**")
@@ -348,9 +382,6 @@ def main():
                 if prev_cat in categories:
                     default_idx = categories.index(prev_cat)
 
-            # IMPORTANT: Widget key includes version number
-            # This forces Streamlit to create a fresh widget after session resume,
-            # using the index/value parameters instead of cached state
             classification = st.radio(
                 "Select classification:",
                 options=categories,
@@ -366,8 +397,7 @@ def main():
                 notes_val = previous_coding.get('notes', '')
                 if isinstance(notes_val, str) and pd.notna(notes_val):
                     notes_default = notes_val
-            
-            # IMPORTANT: Widget key includes version number
+
             notes = st.text_area(
                 "Notes (optional):",
                 value=notes_default,
@@ -377,27 +407,27 @@ def main():
             )
 
             # Classification guide
-            with st.expander("📖 Classification Guide"):
+            with st.expander("Classification Guide"):
                 st.markdown("""
                 **STRONG**: The speaker indicates stock market movements
                 SIGNIFICANTLY affect consumption, wealth, or economic activity.
                 - Causal language: "drives", "leads to", "weighs on spending"
                 - Concern: "will feed through to consumption", "threatens growth"
-                - Example: "The market decline will weigh significantly on 
+                - Example: "The market decline will weigh significantly on
                   consumer spending through wealth effects"
 
                 **WEAK**: The speaker indicates stock markets have
                 LITTLE or NO meaningful effect on the real economy.
                 - Disconnection: "despite market losses", "hasn't translated"
                 - Skepticism: "wealth effects are small", "limited impact"
-                - Example: "Despite the market correction, consumer 
+                - Example: "Despite the market correction, consumer
                   spending remains solid"
 
                 **MODERATE**: The speaker indicates a QUALIFIED or
                 PARTIAL relationship.
                 - Hedging: "some", "modest", "limited but present"
                 - Conditionality: "if sustained", "depends on magnitude"
-                - Example: "Market declines may generate some consumption 
+                - Example: "Market declines may generate some consumption
                   headwinds, but effects are modest"
 
                 **NONE** (default): No wealth effect belief expressed.
@@ -412,16 +442,16 @@ def main():
         col_prev, col_save, col_next, col_jump = st.columns([1, 2, 1, 2])
 
         with col_prev:
-            if st.button("◀ Previous", disabled=(current_index == 0), use_container_width=True):
+            if st.button("Previous", disabled=(current_index == 0), use_container_width=True):
                 st.session_state.current_index -= 1
                 st.rerun()
 
         with col_save:
-            if st.button("💾 Save & Continue", type="primary", use_container_width=True):
+            if st.button("Save & Continue", type="primary", use_container_width=True):
                 # Lock coder name on first save
                 if st.session_state.locked_coder_name is None:
                     st.session_state.locked_coder_name = coder_name
-                
+
                 result = {
                     'coding_id': coding_id,
                     'coder_name': st.session_state.locked_coder_name,
@@ -452,12 +482,11 @@ def main():
                     st.rerun()
 
         with col_next:
-            if st.button("Skip ▶", disabled=(current_index == total_arguments - 1), use_container_width=True):
+            if st.button("Skip", disabled=(current_index == total_arguments - 1), use_container_width=True):
                 st.session_state.current_index += 1
                 st.rerun()
 
         with col_jump:
-            # IMPORTANT: Widget key includes version number
             jump_to = st.number_input(
                 "Jump to:",
                 min_value=1,
@@ -471,7 +500,7 @@ def main():
                 st.rerun()
 
     else:
-        st.success("🎉 All arguments have been reviewed!")
+        st.success("All arguments have been reviewed!")
         st.info(f"Total coded: {len(st.session_state.coded_ids)} / {total_arguments}")
 
         st.markdown("### Download your results:")
@@ -480,8 +509,8 @@ def main():
         filename = f"coded_{safe_name}_wealth_effect_{timestamp}.csv"
 
         st.download_button(
-            label="📥 Download Results CSV",
-            data=get_results_csv(st.session_state.results),
+            label="Download Results CSV",
+            data=get_results_csv(st.session_state.results, coding_df),
             file_name=filename,
             mime="text/csv",
             type="primary"

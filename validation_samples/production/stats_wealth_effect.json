@@ -1,0 +1,17 @@
+{
+  "n_arguments": 200,
+  "category_distribution": {
+    "strong": 50,
+    "moderate": 50,
+    "weak": 50,
+    "none": 50
+  },
+  "variable_distribution": {
+    "Stock Market": 102,
+    "Growth": 58,
+    "Credit Markets": 25,
+    "Employment": 15
+  },
+  "created_at": "2026-01-06T20:02:12.868034",
+  "seed": 42
+}
