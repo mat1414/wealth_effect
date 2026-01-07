@@ -2,7 +2,7 @@
 
 ## Step 1: Open the Tool
 
-Go to: **[Tool URL will be updated after deployment]**
+Go to: https://a2mnqwwbqozx2hsctawdnz.streamlit.app/
 
 (Wait 10-30 seconds if loading. On mobile, tap `>` in top-left for sidebar.)
 

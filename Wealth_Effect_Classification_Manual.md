@@ -2,7 +2,7 @@
 ## Coder Manual
 
 **Project:** Human Validation of LLM Classifications
-**Last Updated:** January 2025
+**Last Updated:** January 2026
 
 ---
 
@@ -39,7 +39,7 @@ This includes:
 
 Click this link or copy it into your web browser:
 
-**https://llmhumancodewealtheffect-yfbojxugdgbapfozdf9afi.streamlit.app/**
+https://a2mnqwwbqozx2hsctawdnz.streamlit.app/
 
 The page may take 10-30 seconds to load the first time (the server "wakes up" if no one has used it recently). You'll see a loading spinner—just wait.
 

@@ -5,7 +5,7 @@ Human validation tool for Claude's classifications of FOMC speaker beliefs about
 ## Quick Links
 
 - **GitHub Repo:** https://github.com/mat1414/wealth_effect
-- **Live Tool:** *(URL will be available after Streamlit deployment)*
+- **Live Tool:** https://a2mnqwwbqozx2hsctawdnz.streamlit.app/
 
 ---
 
