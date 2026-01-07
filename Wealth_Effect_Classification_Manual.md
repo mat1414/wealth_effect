@@ -1,8 +1,8 @@
-# Stock Market Wealth Effect Classification Tool
+# Stock Market-Macroeconomy Classification Tool
 ## Coder Manual
 
-**Project:** Human Validation of LLM Classifications  
-**Last Updated:** December 2024
+**Project:** Human Validation of LLM Classifications
+**Last Updated:** January 2025
 
 ---
 
@@ -21,7 +21,11 @@
 
 ## What You'll Be Doing
 
-You will be reading quotes from Federal Reserve officials (from FOMC meeting transcripts) and classifying whether each quote expresses a belief about the **stock market wealth effect**—the economic mechanism whereby changes in equity prices affect household wealth, consumption, and broader economic activity.
+You will be reading quotes from Federal Reserve officials (from FOMC meeting transcripts) and classifying whether each quote expresses a belief about the **stock market-macroeconomy relationship**—whether and how stock market movements relate to future economic output and unemployment.
+
+This includes:
+- **Causal relationships**: Stock markets affecting the economy through wealth effects (consumer spending) or business investment channels
+- **Predictive relationships**: Stock markets as a leading indicator or signal of future economic conditions (without claiming causation)
 
 **Why this matters:** We used an AI model (Claude) to classify ~76,000 of these quotes. Your job is to independently classify a sample of 200 quotes so we can measure how well the AI performed. You won't see the AI's classifications—this is a "blind" validation.
 
@@ -84,10 +88,10 @@ On the right side, you'll see the **Classification** options.
 
 Read the quotation carefully (the gray box is most important). Then select ONE of these four options:
 
-1. **STRONG** - Stock markets SIGNIFICANTLY affect the economy
-2. **WEAK** - Stock markets have LITTLE/NO effect on the economy  
+1. **STRONG** - Stock markets SIGNIFICANTLY affect OR predict economic activity
+2. **WEAK** - Stock markets have LITTLE/NO effect on or predictive power for the economy
 3. **MODERATE** - Qualified/partial relationship
-4. **NONE** - No wealth effect belief expressed *(this is the default)*
+4. **NONE** - No belief about stock market-economy relationship expressed *(this is the default)*
 
 Click the radio button next to your choice.
 
@@ -124,35 +128,47 @@ After selecting your classification:
 
 ### STRONG
 
-Select **STRONG** when the speaker indicates that stock market movements **SIGNIFICANTLY affect** consumption, wealth, or economic activity.
+Select **STRONG** when the speaker indicates that stock market movements **SIGNIFICANTLY affect OR predict** economic output/unemployment.
+
+**This includes two types of relationships:**
+
+**1. Causal Channels:**
+- **Consumption/Wealth Effects**: Stock market changes affect household wealth, leading to changes in consumer spending
+- **Business Investment**: Stock market changes affect cost of capital, Tobin's Q, or financing conditions, leading to changes in business investment
+
+**2. Predictor (No Causation Claimed):**
+- Stock markets as a leading indicator that **signals** or **foreshadows** future economic conditions
+- The speaker treats stock prices as informative about the future economy without claiming causation
 
 **Look for:**
-- Causal language: "drives", "leads to", "weighs on", "translates into"
-- Concern about transmission: "will feed through to consumption", "threatens growth"
-- Direct linkage between market moves and spending/activity
+- Causal language: "drives", "leads to", "weighs on", "translates into", "causes"
+- Predictive language: "signals", "portends", "foreshadows", "indicates", "predicts"
+- Magnitude emphasis: "significant", "substantial", "major", "considerable"
+- Concern: "poses downside risks", "threatens growth"
 
 **Example quotes:**
-- "The market decline will weigh significantly on consumer spending through wealth effects"
-- "Falling equity prices reduce household wealth and will lead to lower consumption"
-- "Stock market corrections pose meaningful downside risks to economic activity"
-- "We're concerned that financial market stress will translate into reduced spending"
+- "The market decline will weigh significantly on consumer spending through wealth effects" (causal - consumption)
+- "Lower equity valuations raise the cost of capital, discouraging business investment" (causal - investment)
+- "Stock market losses signal an upcoming recession" (predictor)
+- "Falling equity prices portend slower economic growth ahead" (predictor)
 
 ---
 
 ### WEAK
 
-Select **WEAK** when the speaker indicates that stock markets have **LITTLE or NO meaningful effect** on the real economy.
+Select **WEAK** when the speaker indicates that stock markets have **LITTLE or NO effect on or predictive power for** the real economy.
 
 **Look for:**
-- Disconnection: "despite market losses", "hasn't translated into"
-- Skepticism: "wealth effects are small", "limited impact", "overblown"
+- Disconnection: "despite market losses", "hasn't translated into", "failed to"
+- Skepticism: "wealth effects are small", "limited impact", "overblown", "poor predictor"
+- Surprise at absence: "surprisingly", "puzzling that", "contrary to expectations"
 - Other factors dominate: "income effects matter more", "fundamentals drive activity"
 
 **Example quotes:**
 - "Despite the market correction, consumer spending remains solid"
-- "Stock market movements have limited direct impact on most households' spending"
-- "The wealth effect is small compared to income and employment effects"
-- "We don't see market volatility translating into consumption weakness"
+- "Stock market movements are a poor predictor of economic activity"
+- "The wealth effect is overstated; consumers don't adjust spending based on equity prices"
+- "Market volatility hasn't translated into real economic weakness"
 
 ---
 
@@ -161,51 +177,51 @@ Select **WEAK** when the speaker indicates that stock markets have **LITTLE or N
 Select **MODERATE** when the speaker indicates a **QUALIFIED or PARTIAL** relationship.
 
 **Look for:**
-- Hedging: "some", "modest", "limited but present"
-- Conditionality: "if sustained", "depends on magnitude", "could"
-- Threshold effects: "only large declines matter", "when prolonged"
-- Distribution: "affects wealthy households more", "concentrated effects"
+- Hedging: "some effect", "modest", "limited but present"
+- Conditionality: "if sustained", "depends on magnitude", "could", "may"
+- Weakened relationship: "less than before", "diminished", "not as strong as"
+- Noisy signal: "provides some information", "noisy indicator"
 
 **Example quotes:**
-- "Market declines may generate some consumption headwinds, but effects are modest"
-- "Wealth effects exist but are smaller than income effects"
-- "Significant and sustained market declines could affect spending, but we haven't seen that yet"
-- "Higher-income households may reduce spending, but aggregate impact is limited"
+- "Market declines may have some effect on spending, but the impact is modest"
+- "If the market decline is sustained, it could weigh on economic activity"
+- "There is some wealth effect, but it's smaller than often assumed"
+- "Equity prices provide a noisy signal about future economic conditions"
 
 ---
 
 ### NONE (Default)
 
-Select **NONE** when the speaker does **NOT express a wealth effect belief**.
+Select **NONE** when the speaker does **NOT express a belief** about the stock market-macroeconomy relationship.
 
 **This includes:**
-- Mentions stock markets OR consumption, but not both
-- Mentions both but doesn't connect them causally
+- Mentions stock markets OR economic activity, but not both
+- Mentions both but doesn't connect them causally or predictively
 - Pure market commentary without economic implications
-- Financial stability concerns without a consumption/wealth channel
-- Forecasts without explaining the mechanism
+- Just describes data without interpreting the relationship
+- Discusses policy without explaining the economic mechanism
 
 **Example quotes:**
 - "The stock market has been volatile recently" (just market commentary)
 - "Consumer spending grew 2% last quarter" (only about consumption)
-- "Financial conditions have tightened" (no wealth effect mechanism)
-- "We're monitoring market developments" (no causal claim)
+- "Financial conditions have tightened" (vague, no specific mechanism)
+- "We're monitoring market developments" (no causal/predictive claim)
 
 ---
 
 ### Key Principle
 
-**When in doubt, select NONE.** 
+**When in doubt, select NONE.**
 
-The speaker must clearly express a belief about how stock market movements affect consumption, wealth, or economic activity. Simply mentioning both concepts is not enough—there must be a causal connection stated or implied.
+The speaker must clearly express a belief about how stock market movements **affect or predict** economic output/unemployment. Simply mentioning both concepts is not enough—there must be a causal or predictive connection stated or implied.
 
-### Distinguishing Financial Stability from Wealth Effects
+### Required Components
 
-Be careful to distinguish:
-- **Financial stability concerns** (credit channels, bank lending, systemic risk) → Usually NONE unless linked to consumption
-- **Wealth effects** (household portfolios affecting spending behavior) → Classify as appropriate
+For a classification other than NONE, the quote must mention BOTH:
+1. **Stock market indicators**: stock prices, equity prices, market wealth, portfolio values, etc.
+2. **Real economic outcomes**: GDP, growth, unemployment, consumer spending, business investment, recession, etc.
 
-If the speaker discusses market stress affecting banks or credit availability (without mentioning household wealth/consumption), classify as NONE.
+AND connect them with causal or predictive language.
 
 ---
 
@@ -341,13 +357,24 @@ A: Great—that makes classification easier!
 - "Wealth effects are small/limited/negligible" → WEAK
 - "Wealth effects exist but are modest" → MODERATE
 
+**Q: What if the speaker talks about stock markets as a "leading indicator"?**
+
+A: This counts! If the speaker says stock markets **predict** or **signal** future economic conditions (even without claiming causation), classify based on how strongly they believe in that predictive relationship:
+- "Stock prices reliably signal recessions" → STRONG
+- "Stock prices are a noisy indicator" → MODERATE
+- "Stock prices don't predict economic activity" → WEAK
+
+**Q: What about business investment channels (cost of capital, Tobin's Q)?**
+
+A: These count too! If the speaker says stock market changes affect business investment through cost of capital or financing conditions, classify as STRONG, MODERATE, or WEAK based on the strength of the relationship they describe.
+
 **Q: What's the difference between "Description" and "Explanation"?**
 
 A: Description summarizes what the quote says. Explanation provides broader context about why it matters. Both help you understand the quote, but your classification should be based primarily on the quotation itself.
 
 **Q: How is this different from financial stability concerns?**
 
-A: Wealth effects are specifically about household portfolios affecting consumer spending. Financial stability concerns (bank stress, credit channels) should be classified as NONE unless the speaker explicitly connects them to household wealth and consumption.
+A: We're looking for beliefs about how stock markets relate to **real economic activity** (GDP, unemployment, spending, investment). Financial stability concerns (bank stress, credit channels, systemic risk) should be classified as NONE unless the speaker explicitly connects them to economic output through consumption or investment.
 
 ---
 
@@ -403,17 +430,20 @@ Here's what a typical coding session looks like:
 ┌─────────────────────────────────────────────────────────────┐
 │                    CLASSIFICATION SUMMARY                    │
 ├─────────────────────────────────────────────────────────────┤
-│  STRONG   │ Stock markets → Economy is SIGNIFICANT          │
-│           │ "drives spending", "weighs on consumption"      │
+│  STRONG   │ Stock markets SIGNIFICANTLY affect/predict      │
+│           │ economic output. Includes:                      │
+│           │ - Causal: "drives spending", "weighs on growth" │
+│           │ - Predictor: "signals recession", "portends"    │
 ├───────────┼─────────────────────────────────────────────────┤
-│  WEAK     │ Stock markets → Economy is MINIMAL              │
-│           │ "despite market losses", "limited impact"       │
+│  WEAK     │ Stock markets have LITTLE/NO effect or          │
+│           │ predictive power for the economy                │
+│           │ "despite market losses", "poor predictor"       │
 ├───────────┼─────────────────────────────────────────────────┤
-│  MODERATE │ Stock markets → Economy is PARTIAL/QUALIFIED    │
+│  MODERATE │ QUALIFIED or PARTIAL relationship               │
 │           │ "some effect", "modest", "if sustained"         │
 ├───────────┼─────────────────────────────────────────────────┤
-│  NONE     │ No wealth effect belief expressed               │
-│           │ (This is the DEFAULT - use when unsure)         │
+│  NONE     │ No belief about stock market-economy            │
+│           │ relationship expressed (DEFAULT - use if unsure)│
 └───────────┴─────────────────────────────────────────────────┘
 
 SAVE OFTEN: Download CSV every 20-30 arguments!

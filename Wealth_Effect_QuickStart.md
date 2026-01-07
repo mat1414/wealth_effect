@@ -1,8 +1,8 @@
-# Stock Market Wealth Effect Classification — Quick Start Guide
+# Stock Market-Macroeconomy Classification — Quick Start Guide
 
 ## Step 1: Open the Tool
 
-Go to: **https://llmhumancodewealtheffect-yfbojxugdgbapfozdf9afi.streamlit.app/**
+Go to: **[Tool URL will be updated after deployment]**
 
 (Wait 10-30 seconds if loading. On mobile, tap `>` in top-left for sidebar.)
 
@@ -22,12 +22,12 @@ Read the **Quotation** (gray box) and select ONE:
 
 | Category | When to Use |
 |----------|-------------|
-| **STRONG** | Speaker says stock markets SIGNIFICANTLY affect consumption/economy ("drives spending", "weighs on consumption", "threatens growth") |
-| **WEAK** | Speaker says stock markets have LITTLE/NO effect ("despite market losses", "limited impact", "wealth effects are small") |
-| **MODERATE** | Speaker says PARTIAL/QUALIFIED effect ("some effect", "modest", "if sustained") |
-| **NONE** | No wealth effect belief expressed **(default—use when unsure)** |
+| **STRONG** | Speaker says stock markets SIGNIFICANTLY affect OR predict economic activity. Includes: causal ("drives spending", "weighs on growth") AND predictive ("signals recession", "portends slowdown") |
+| **WEAK** | Speaker says stock markets have LITTLE/NO effect or predictive power ("despite market losses", "poor predictor", "limited impact") |
+| **MODERATE** | Speaker says PARTIAL/QUALIFIED relationship ("some effect", "modest", "if sustained", "noisy signal") |
+| **NONE** | No belief about stock market-economy relationship **(default—use when unsure)** |
 
-Click **"💾 Save & Continue"** after each one.
+Click **"Save & Continue"** after each one.
 
 ---
 
@@ -35,7 +35,7 @@ Click **"💾 Save & Continue"** after each one.
 
 Every 20-30 arguments:
 
-1. Click **"📥 Download Results CSV"** in sidebar
+1. Click **"Download Results CSV"** in sidebar
 2. Save the file to your computer
 
 **This is critical!** Browser sessions don't persist.
@@ -51,10 +51,17 @@ Every 20-30 arguments:
 
 ---
 
-## Key Distinction
+## What Counts as a Relationship?
 
-**Wealth effects** = stock market changes affecting household spending  
-**Financial stability** = credit/banking concerns (usually classify as NONE)
+**Causal channels (STRONG/MODERATE/WEAK):**
+- Consumption/wealth effects: stock prices → household wealth → spending
+- Business investment: stock prices → cost of capital → investment
+
+**Predictive (STRONG/MODERATE/WEAK):**
+- Stock markets as leading indicator: "stock prices signal future recessions"
+- No causation claimed, just predictive power
+
+**NONE:** Financial stability concerns (credit/banking) without connection to economic output
 
 ---
 

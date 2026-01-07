@@ -1,8 +1,12 @@
 """
-Stock Market Wealth Effect Classification Human Coding Interface
-=================================================================
-Streamlit application for human validation of Claude's stock market
-wealth effect classifications from FOMC transcripts.
+Stock Market-Macroeconomy Relationship Classification Interface
+================================================================
+Streamlit application for human validation of Claude's classifications
+of FOMC speaker beliefs about how stock markets relate to economic
+output and unemployment.
+
+This covers both causal relationships (wealth effects, business investment)
+AND predictive relationships (stock markets as leading indicators).
 
 Following Mullainathan et al. (2024) framework for LLM output validation.
 
@@ -10,6 +14,8 @@ Usage:
     streamlit run coding_interface.py
 
 Changelog:
+    v2.1 - Updated classification guide to match actual prompt
+         - Now includes predictor and business investment channels
     v2.0 - Rebuilt for new data structure
          - Output includes original_index and Claude's classifications
          - Single coding file (Claude values hidden during coding)
@@ -139,7 +145,7 @@ def initialize_session_state():
 
 
 def main():
-    st.title("Stock Market Wealth Effect Classification")
+    st.title("Stock Market-Macroeconomy Classification")
     st.markdown("**Human Validation of LLM Classifications**")
     st.markdown("---")
 
@@ -364,16 +370,18 @@ def main():
 
             st.markdown("""
             **Does this speaker express a belief about how stock market
-            movements affect consumption, wealth, or economic activity?**
+            movements relate to economic output or unemployment?**
+
+            *(This includes both causal effects AND predictive relationships)*
             """)
 
             # Get default value from previous coding
             categories = ['strong', 'weak', 'moderate', 'none']
             category_labels = {
-                'strong': 'STRONG - Stock markets SIGNIFICANTLY affect the economy',
-                'weak': 'WEAK - Stock markets have LITTLE/NO effect on economy',
+                'strong': 'STRONG - Stock markets SIGNIFICANTLY affect/predict economic activity',
+                'weak': 'WEAK - Stock markets have LITTLE/NO effect or predictive power',
                 'moderate': 'MODERATE - Qualified/partial relationship',
-                'none': 'NONE - No wealth effect belief expressed'
+                'none': 'NONE - No belief about stock market-economy relationship'
             }
 
             default_idx = 3  # Default to none
@@ -410,31 +418,52 @@ def main():
             with st.expander("Classification Guide"):
                 st.markdown("""
                 **STRONG**: The speaker indicates stock market movements
-                SIGNIFICANTLY affect consumption, wealth, or economic activity.
-                - Causal language: "drives", "leads to", "weighs on spending"
-                - Concern: "will feed through to consumption", "threatens growth"
-                - Example: "The market decline will weigh significantly on
-                  consumer spending through wealth effects"
+                SIGNIFICANTLY affect OR predict economic output/unemployment.
+
+                *Causal channels (any of):*
+                - Consumption/wealth: "wealth effect", "consumer spending falls"
+                - Business investment: "raises cost of capital", "Tobin's Q"
+
+                *Predictor (no causation claimed):*
+                - "Stock prices signal recession", "markets foreshadow slowdown"
+
+                *Key language:* "will lead to", "causes", "signals", "portends",
+                "significant", "substantial", "poses downside risks"
+
+                *Example:* "The sharp decline in equity prices will significantly
+                reduce consumer spending" OR "Stock market losses signal an
+                upcoming recession"
+
+                ---
 
                 **WEAK**: The speaker indicates stock markets have
-                LITTLE or NO meaningful effect on the real economy.
+                LITTLE or NO effect on or predictive power for the economy.
                 - Disconnection: "despite market losses", "hasn't translated"
-                - Skepticism: "wealth effects are small", "limited impact"
-                - Example: "Despite the market correction, consumer
-                  spending remains solid"
+                - Skepticism: "wealth effects overstated", "poor predictor"
+                - Example: "Despite the market correction, consumer spending
+                  remains solid" OR "Stock movements are not reliable
+                  indicators of economic activity"
+
+                ---
 
                 **MODERATE**: The speaker indicates a QUALIFIED or
                 PARTIAL relationship.
-                - Hedging: "some", "modest", "limited but present"
+                - Hedging: "some effect", "modest", "limited"
                 - Conditionality: "if sustained", "depends on magnitude"
-                - Example: "Market declines may generate some consumption
-                  headwinds, but effects are modest"
+                - Example: "Stock declines may have some effect on spending,
+                  but the impact is modest" OR "Equity prices provide a
+                  noisy signal about future conditions"
 
-                **NONE** (default): No wealth effect belief expressed.
-                - Mentions stock markets OR consumption, but not both
-                - Mentions both but no causal connection
+                ---
+
+                **NONE** (default): No belief about stock market-economy
+                relationship expressed.
+                - Mentions stock markets OR economic activity, but not both
+                - Mentions both but no causal/predictive connection
                 - Pure market commentary without economic implications
-                - Financial stability concerns without consumption channel
+                - Just describes data without interpreting the relationship
+
+                *When in doubt, select NONE.*
                 """)
 
         # Navigation
